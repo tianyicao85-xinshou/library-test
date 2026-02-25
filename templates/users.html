@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}用户管理{% endblock %}
+
+{% block content %}
+<h2 class="mb-3">用户管理（仅管理员）</h2>
+
+<div class="card mb-4">
+    <div class="card-header">新增用户</div>
+    <div class="card-body">
+        <form method="post" action="{{ url_for('add_user') }}" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">用户名</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">密码</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="is_admin" id="is_admin">
+                    <label class="form-check-label" for="is_admin">
+                        管理员
+                    </label>
+                </div>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">用户列表</div>
+    <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>用户名</th>
+                <th>角色</th>
+                <th>创建时间</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>
+                    {% if user.is_admin %}
+                        <span class="badge text-bg-danger">管理员</span>
+                    {% else %}
+                        <span class="badge text-bg-secondary">普通用户</span>
+                    {% endif %}
+                </td>
+                <td>{{ user.created_at.strftime('%Y-%m-%d %H:%M') if user.created_at }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted">暂无数据</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

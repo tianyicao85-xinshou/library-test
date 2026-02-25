@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}借阅管理{% endblock %}
+
+{% block content %}
+<h2 class="mb-3">借阅管理</h2>
+
+<div class="card mb-4">
+    <div class="card-header">新增借阅记录</div>
+    <div class="card-body">
+        <form method="post" action="{{ url_for('add_borrow') }}" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">用户</label>
+                <select name="user_id" class="form-select" required>
+                    <option value="">请选择用户</option>
+                    {% for user in users %}
+                    <option value="{{ user.id }}">{{ user.username }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">图书</label>
+                <select name="book_id" class="form-select" required>
+                    <option value="">请选择图书</option>
+                    {% for book in books %}
+                    <option value="{{ book.id }}">
+                        {{ book.title }}（可借：{{ book.available_copies }}）
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary">登记借阅</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">借阅记录</div>
+    <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>用户</th>
+                <th>图书</th>
+                <th>借出时间</th>
+                <th>归还时间</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for r in records %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.user.username }}</td>
+                <td>{{ r.book.title }}</td>
+                <td>{{ r.borrow_date.strftime('%Y-%m-%d %H:%M') if r.borrow_date }}</td>
+                <td>
+                    {% if r.return_date %}
+                        {{ r.return_date.strftime('%Y-%m-%d %H:%M') }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>
+                    {% if r.returned %}
+                        <span class="badge text-bg-success">已归还</span>
+                    {% else %}
+                        <span class="badge text-bg-warning">借阅中</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not r.returned %}
+                    <form method="post" action="{{ url_for('return_borrow', record_id=r.id) }}">
+                        <button type="submit" class="btn btn-sm btn-success">登记归还</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center text-muted">暂无数据</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

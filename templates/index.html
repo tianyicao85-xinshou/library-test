@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}首页 - 图书管理系统{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">系统概览</h1>
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card text-bg-primary shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">图书总数</h5>
+                <p class="display-6 mb-0">{{ total_books }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-bg-success shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">用户总数</h5>
+                <p class="display-6 mb-0">{{ total_users }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-bg-warning shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">借阅中的图书</h5>
+                <p class="display-6 mb-0">{{ active_borrows }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

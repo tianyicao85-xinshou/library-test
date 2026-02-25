@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}图书管理{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>图书管理</h2>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">新增图书</div>
+    <div class="card-body">
+        <form method="post" action="{{ url_for('add_book') }}" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">书名</label>
+                <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">作者</label>
+                <input type="text" name="author" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">ISBN（可选）</label>
+                <input type="text" name="isbn" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">馆藏数量</label>
+                <input type="number" name="total_copies" class="form-control" min="1" value="1">
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">图书列表</div>
+    <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>书名</th>
+                <th>作者</th>
+                <th>ISBN</th>
+                <th>馆藏数量</th>
+                <th>可借数量</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.id }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.isbn or '-' }}</td>
+                <td>{{ book.total_copies }}</td>
+                <td>{{ book.available_copies }}</td>
+                <td>
+                    <form method="post" action="{{ url_for('delete_book', book_id=book.id) }}" onsubmit="return confirm('确定要删除该图书吗？');">
+                        <button type="submit" class="btn btn-sm btn-danger">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center text-muted">暂无数据</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
